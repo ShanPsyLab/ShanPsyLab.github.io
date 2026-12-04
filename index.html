@@ -56,28 +56,29 @@ Be careful:
                     colors: {
                         // OPTIONAL STYLE EDIT:
                         // These colors control the whole website palette.
-                        // You can change hex colors like #FAFAFA, but leave the labels (50, 100, etc.) intact.
+                        // You can change hex colors like #F6F8FA, but leave the labels (50, 100, etc.) intact.
                         // Smart, crisp academic palette
                         brand: {
                             50: '#F5F6F8',
                             100: '#E5E7EB',
                             500: '#6B7280',
                             600: '#4B5563',
-                            700: '#1F2937',
-                            900: '#18181B',
+                            700: '#D8EAFB',
+                            900: '#EEF5FF',
                         },
                         // Clean interface neutrals
                         stone: {
-                            50: '#FAFAFA',
-                            100: '#F4F4F5',
-                            200: '#E4E4E7',
-                            500: '#71717A',
-                            600: '#52525B',
-                            800: '#27272A',
-                            900: '#18181B',
+                            50: '#14243D',
+                            100: '#223754',
+                            200: '#354B69',
+                            500: '#9BB1CA',
+                            600: '#BED0E4',
+                            700: '#CCDEF0',
+                            800: '#D6E4F3',
+                            900: '#EEF5FF',
                         },
-                        cream: '#FAFAFA',
-                        beige: '#F4F4F5',
+                        cream: '#172744',
+                        beige: '#233957',
                     }
                 }
             }
@@ -85,20 +86,53 @@ Be careful:
     </script>
     <style>
         body {
-            background-color: #FAFAFA;
-            color: #52525B;
+            background:
+                radial-gradient(circle at 13% 27%, #7e9cbf 0 1px, transparent 1.6px) 0 0 / 377px 283px,
+                radial-gradient(circle at 73% 42%, #6281a8 0 1px, transparent 1.5px) 0 0 / 311px 337px,
+                radial-gradient(circle at 49% 76%, #587598 0 .7px, transparent 1.4px) 0 0 / 263px 223px,
+                radial-gradient(ellipse at 10% 15%, #253c60 0%, transparent 65%),
+                linear-gradient(135deg, #172744, #1e2d4e 60%, #192740);
+            color: #BED0E4;
+        }
+        .home-hero {
+            position: relative;
+            isolation: isolate;
+            background: radial-gradient(ellipse at 76% 25%, #294767 0%, transparent 55%),
+                        linear-gradient(120deg, #152741, #202e51 66%, #24395a);
+            border-bottom: 1px solid #314b66;
+        }
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle at 58% 13%, #b8d3ec 0 1px, transparent 2px),
+                radial-gradient(circle at 86% 17%, #c9d5f6 0 1px, transparent 2px),
+                radial-gradient(circle at 72% 9%, #a7bedb 0 1px, transparent 2px),
+                radial-gradient(circle at 93% 40%, #c0d6ee 0 1.5px, transparent 2.5px),
+                radial-gradient(circle at 58% 74%, #a7bedb 0 1px, transparent 2px),
+                radial-gradient(circle at 88% 85%, #c9d5f6 0 1px, transparent 2px),
+                radial-gradient(circle at 69% 91%, #a7bedb 0 1px, transparent 2px);
+            opacity: .72;
+        }
+        .home-hero-logo {
+            isolation: isolate;
+            background: radial-gradient(circle at 42% 37%, #f7fbff 0%, #e1ecf8 72%, #cadced 100%);
+            box-shadow: 0 0 3rem rgba(151, 190, 236, .26);
         }
         .prose-academic p {
             margin-bottom: 1.25rem;
             line-height: 1.8;
-            color: #52525B;
+            color: #BED0E4;
         }
         /* Tab Navigation Styles */
         .nav-link {
             position: relative;
             cursor: pointer;
             padding-bottom: 2px;
-            color: #52525B;
+            color: #BED0E4;
         }
         .nav-link::after {
             content: '';
@@ -107,7 +141,7 @@ Be careful:
             height: 2px;
             bottom: -4px;
             left: 0;
-            background-color: #1F2937;
+            background-color: #D8EAFB;
             transition: width 0.3s;
         }
         .nav-link:hover::after,
@@ -115,11 +149,11 @@ Be careful:
             width: 100%;
         }
         .nav-link.active {
-            color: #1F2937;
+            color: #D8EAFB;
             font-weight: 700;
         }
         .nav-link:hover {
-            color: #1F2937;
+            color: #D8EAFB;
         }
         button:focus-visible,
         a:focus-visible {
@@ -152,14 +186,14 @@ Be careful:
     For normal content updates, you usually do not need to edit this section.
     -->
     <!-- Navigation -->
-    <nav class="fixed w-full bg-[#FAFAFA]/95 backdrop-blur-sm border-b border-stone-200 z-50">
+    <nav class="fixed w-full bg-[#152440]/95 backdrop-blur-sm border-b border-stone-200 z-50">
         <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
             <div class="flex justify-between h-16 items-center">
                 <!-- Logo / Lab Name -->
                 <button type="button" class="flex-shrink-0 flex items-center cursor-pointer text-left" onclick="switchTab('home')" aria-label="Go to homepage">
                     <span class="font-bold text-lg sm:text-xl text-stone-900 tracking-tight flex items-center gap-2">
                         <!-- Primary Logo -->
-                        <img src="./logo.png" alt="SHAN Lab logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('nav-fallback-logo').style.display='block';">
+                        <img src="./lab%20logo.jpg" alt="SHAN Lab logo" class="h-10 w-auto rounded-full bg-[#EEF5FF] p-0.5 object-contain" onerror="this.style.display='none'; document.getElementById('nav-fallback-logo').style.display='block';">
                         
                         <!-- Fallback Logo -->
                         <svg id="nav-fallback-logo" class="w-8 h-8 text-stone-900" style="display:none;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -176,17 +210,18 @@ Be careful:
                 </button>
                 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8">
+                <div class="hidden lg:flex gap-5 xl:gap-8">
                     <button onclick="switchTab('home')" class="nav-link active font-medium text-sm uppercase tracking-wide" data-target="home">Home</button>
                     <button onclick="switchTab('research')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="research">Research</button>
-                    <button onclick="switchTab('team')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="team">Team</button>
+                    <button onclick="switchTab('people')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="people">People</button>
                     <button onclick="switchTab('publications')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="publications">Publications</button>
+                    <button onclick="switchTab('opportunities')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="opportunities">Opportunities</button>
                     <button onclick="switchTab('resources')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="resources">Resources</button>
                     <button onclick="switchTab('contact')" class="nav-link font-medium text-sm uppercase tracking-wide" data-target="contact">Contact</button>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <div class="flex items-center md:hidden">
+                <div class="flex items-center lg:hidden">
                     <button id="mobile-menu-btn" class="text-stone-600 hover:text-stone-900 focus:outline-none" aria-label="Open mobile navigation" aria-expanded="false" aria-controls="mobile-menu">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
@@ -195,12 +230,13 @@ Be careful:
         </div>
         
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-stone-200 fixed w-full top-16 z-40 shadow-lg">
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#182944] border-b border-stone-200 fixed w-full top-16 z-40 shadow-lg">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <button onclick="switchTab('home')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Home</button>
                 <button onclick="switchTab('research')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Research</button>
-                <button onclick="switchTab('team')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Team</button>
+                <button onclick="switchTab('people')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">People</button>
                 <button onclick="switchTab('publications')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Publications</button>
+                <button onclick="switchTab('opportunities')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Opportunities</button>
                 <button onclick="switchTab('resources')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Resources</button>
                 <button onclick="switchTab('contact')" class="block w-full text-left px-3 py-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900 rounded-md font-medium">Contact</button>
             </div>
@@ -212,172 +248,133 @@ Be careful:
         <!--
         PAGE: HOME
         Purpose: First screen visitors see.
-        Editable: tagline, main lab title, short description, button text, and "Our Focus" text.
-        Safe edits: Change words between <h1>, <p>, <button>, and <h3> tags.
+        Editable: tagline, main lab title, short description, and button text.
+        Safe edits: Change words between <h1>, <p>, and <button> tags.
         -->
         <!-- PAGE: HOME -->
-        <section id="home" class="tab-content active flex flex-col items-center pt-8 md:pt-12 bg-cream pb-16">
-            <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 w-full">
-                <!-- HOME HERO SECTION: edit the main homepage introduction here. -->
-                <!-- Hero Section -->
-                <div class="grid md:grid-cols-2 gap-12 items-center min-h-[42vh]">
+        <section id="home" class="tab-content active flex flex-col bg-transparent pb-16">
+            <!-- Hero Section -->
+            <div class="home-hero">
+                <div class="max-w-5xl mx-auto grid items-center gap-6 px-6 py-10 sm:px-8 md:grid-cols-[1.2fr_1fr] md:gap-8 md:py-20 lg:px-10">
                     <div>
-                        <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-stone-900 uppercase bg-stone-100 rounded-full">
-                            Social Decisions, Health, Age, Neuroscience
-                        </div>
-                        <h1 class="text-4xl md:text-6xl font-extrabold text-stone-900 tracking-tight mb-6 font-sans leading-tight">
+                        <p class="mb-3 text-sm font-semibold leading-relaxed text-[#AFD5E2]">
+                            Social Decisions, Health, Age, and Neuroscience
+                        </p>
+                        <h1 class="font-sans text-5xl font-bold leading-none tracking-tight text-[#F3F7FF] sm:text-6xl">
                             SHAN Lab
                         </h1>
-                        <p class="mt-4 text-lg text-stone-600 leading-relaxed">
-                            We study how social and cognitive processes shape learning, decision-making, health, and wellbeing across the lifespan.
+                        <p class="mt-5 max-w-[33rem] text-base leading-relaxed text-[#D6E3F2] sm:text-lg">
+                            We study the cognitive and neural mechanisms that support learning and decision-making, with a particular interest in social contexts. We also ask how these processes change across the lifespan and how they relate to health and well-being.
                         </p>
-                        <div class="mt-8 flex gap-4">
-                            <button onclick="switchTab('research')" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-[0_8px_24px_rgba(15,23,42,0.04)] text-white bg-stone-900 hover:bg-stone-800 focus:outline-none transition">
-                                Our Research
-                            </button>
-                            <button onclick="switchTab('team')" class="inline-flex items-center px-6 py-3 border border-stone-300 text-base font-medium rounded-md text-stone-700 bg-transparent hover:bg-beige focus:outline-none transition">
-                                Meet the Team
-                            </button>
-                        </div>
+                        <button onclick="switchTab('research')" class="mt-6 inline-flex items-center rounded-lg border border-[#819EBB] bg-[#314C6A] px-5 py-2.5 text-sm font-semibold text-[#F3F7FF] transition hover:bg-[#405E80]">
+                            Our Research
+                        </button>
                     </div>
-                    <div class="relative hidden md:block">
-                        
-                        <div class="relative bg-white/80 backdrop-blur p-8 rounded-lg shadow-[0_8px_24px_rgba(15,23,42,0.04)] border border-stone-200 prose-academic">
-                            <h3 class="text-lg font-bold text-stone-900 mb-4 border-b border-stone-200 pb-2">Our Focus</h3>
-                            <p class="text-sm text-stone-600 leading-relaxed">
-                                Our lab investigates the brain and cognitive mechanisms that support social decisions, with a distinct focus on how these processes vary across age and influence health and wellbeing.
-                            </p>
-                            <p class="text-sm font-medium text-stone-900 mt-4 leading-relaxed">
-                                -- combining behavioral paradigms, computational modeling, and neuroimaging to bridge brain, behavior, and lifespan development.
-                            </p>
-                        </div>
+                    <div class="home-hero-logo mx-auto w-full max-w-[14rem] overflow-hidden rounded-full p-[7%] md:max-w-[20rem]">
+                        <img src="./lab%20logo.jpg" alt="SHAN Lab logo" class="mx-auto block w-full mix-blend-multiply">
                     </div>
                 </div>
+            </div>
 
-                <!--
-                LAB NEWS SECTION
-                Purpose: Short chronological updates.
-                Editable: month, year, news title, and news paragraph.
-                To add news: copy one full block from START NEWS ITEM to END NEWS ITEM, paste it above or below, then edit.
-                -->
-                <!-- Lab News Section -->
-                <div class="mt-12 w-full border-t border-stone-200/60 pt-10">
-                    <div class="mb-8"><h2 class="text-3xl font-bold text-stone-900 font-sans border-l-4 border-stone-800 pl-4">Lab News</h2></div>
-                    
-                    <div class="space-y-5">
-                        <!-- START NEWS ITEM: copy from here to END NEWS ITEM to add another news update. -->
-
-
-                        <!-- START NEWS ITEM -->
-                        <!-- News Item 2: OHBM -->
-                        <div class="bg-white/75 backdrop-blur-sm p-5 rounded-lg border border-stone-200 flex gap-4 hover:border-stone-500 transition">
-                            <div class="flex-shrink-0 w-16 text-center">
-                                <span class="block text-2xl font-bold text-stone-700">Jun</span>
-                                <span class="block text-sm font-semibold text-stone-500">2026</span>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-stone-800">Four Poster Presentations at OHBM 2026</h3>
-                                <p class="mt-2 text-stone-600 text-sm leading-relaxed">
-                                    Four of our PhD students successfully presented their latest neuroimaging findings via poster presentations at the Annual Meeting of the Organization for Human Brain Mapping (OHBM) 2026. Great job team!
-                                </p>
-                            </div>
+            <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 w-full">
+                <!-- Lab News: copy a news item within its year, or add a new year group above. -->
+                <section aria-labelledby="lab-news-heading" class="mt-12 w-full border-t border-stone-200/60 pt-10">
+                    <h2 id="lab-news-heading" class="mb-8 border-l-4 border-[#688AB0] pl-4 text-3xl font-bold text-stone-900">Lab News</h2>
+                    <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                        <div class="flex flex-col items-center">
+                            <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2026</h3>
+                            <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
                         </div>
-
-                        <!-- END NEWS ITEM -->
-
-                        <!-- START NEWS ITEM -->
-                        <!-- News Item 3: npj -->
-                        <div class="bg-white/75 backdrop-blur-sm p-5 rounded-lg border border-stone-200 flex gap-4 hover:border-stone-500 transition">
-                            <div class="flex-shrink-0 w-16 text-center">
-                               <span class="block text-2xl font-bold text-stone-700">Mar</span>
-                               <span class="block text-sm font-semibold text-stone-500">2026</span>
-                           </div>
-                           <div>
-                               <h3 class="text-lg font-bold text-stone-800">New Article in npj Science of Learning</h3>
-                               <p class="mt-2 text-stone-600 text-sm leading-relaxed">
-                                   Our new article on prosocial model-based decision-making has been published in <span class="italic">npj Science of Learning</span>.
-                               </p>
-                               <button onclick="switchTab('publications')" class="inline-block mt-2 text-xs font-semibold text-stone-900 hover:underline">Read more in Publications &rarr;</button>
-                           </div>
-                       </div>
-                       
-                        <!-- END NEWS ITEM -->
-
-                        <!-- START NEWS ITEM -->
-                        <!-- News Item 4: Launch -->
-                        <div class="bg-white/75 backdrop-blur-sm p-5 rounded-lg border border-stone-200 flex gap-4 hover:border-stone-500 transition">
-                             <div class="flex-shrink-0 w-16 text-center">
-                                <span class="block text-2xl font-bold text-stone-700">Jan</span>
-                                <span class="block text-sm font-semibold text-stone-500">2026</span>
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-bold text-stone-800">SHAN Lab Website Launch</h3>
-                                <p class="mt-2 text-stone-600 text-sm leading-relaxed">
-                                    Welcome to the new official website of the SHAN Lab! We are excited to share our ongoing research, resources, and latest updates with the scientific community.
-                                </p>
-                            </div>
-                        </div>
+                        <ol class="space-y-6">
+                            <!-- START NEWS ITEM -->
+                            <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                                <time datetime="2026-06" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Jun</time>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-[#EEF5FF]">Four Poster Presentations at OHBM 2026</h4>
+                                    <p class="mt-1 text-sm leading-relaxed text-[#BED0E4]">Four of our PhD students successfully presented their latest neuroimaging findings via poster presentations at the Annual Meeting of the Organization for Human Brain Mapping (OHBM) 2026. Great job team!</p>
+                                </div>
+                            </li>
+                            <!-- END NEWS ITEM -->
+                            <!-- START NEWS ITEM -->
+                            <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                                <time datetime="2026-03" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Mar</time>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-[#EEF5FF]">New Article in npj Science of Learning</h4>
+                                    <p class="mt-1 text-sm leading-relaxed text-[#BED0E4]">Our new article on prosocial model-based decision-making has been published in <span class="italic">npj Science of Learning</span>.</p>
+                                </div>
+                            </li>
+                            <!-- END NEWS ITEM -->
+                            <!-- START NEWS ITEM -->
+                            <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                                <time datetime="2026-01" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Jan</time>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-[#EEF5FF]">SHAN Lab Website Launch</h4>
+                                    <p class="mt-1 text-sm leading-relaxed text-[#BED0E4]">Welcome to the new official website of the SHAN Lab! We are excited to share our ongoing research, resources, and latest updates with the scientific community.</p>
+                                </div>
+                            </li>
+                            <!-- END NEWS ITEM -->
+                        </ol>
                     </div>
-                </div>
+                </section>
             </div>
         </section>
 
         <!-- PAGE: RESEARCH -->
-        <section id="research" class="tab-content py-12 md:py-16 bg-cream">
+        <section id="research" aria-labelledby="research-heading" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold text-stone-900 font-sans">Research Areas</h2>
-                    <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">We investigate the intersection of cognition, social behavior, and neuroscience.</p>
-                </div>
+                <h2 id="research-heading" class="border-l-4 border-[#9BC5EA] pl-4 text-3xl font-bold text-[#EEF5FF]">Research</h2>
+                <p class="mt-6 max-w-3xl text-lg leading-relaxed text-[#BED0E4]">
+                    We study how people learn and make decisions, especially in social contexts, and how these processes change with age and relate to health and well-being.
+                </p>
 
-                <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="mt-10 max-w-3xl space-y-7">
                     <!-- Area 1 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start">
-                        <div class="flex-shrink-0 bg-beige rounded-lg p-4 border border-stone-200 text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                    <div class="flex items-start gap-4 border-t border-[#3D5573] pt-7 sm:gap-6">
+                        <div class="flex-shrink-0 rounded-lg bg-[#223754] p-3 text-[#9BC5EA]">
                             <i data-lucide="users" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">Social Decisions</h3>
-                            <p class="text-stone-600 leading-relaxed text-sm">
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Social Decisions</h3>
+                            <p class="text-base leading-relaxed text-[#BED0E4]">
                                 We explore how individuals make choices in social contexts, how they learn from others, and the underlying neurocomputational mechanisms that guide pro-social behaviors and trust.
                             </p>
                         </div>
                     </div>
 
                     <!-- Area 2 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start">
-                        <div class="flex-shrink-0 bg-beige rounded-lg p-4 border border-stone-200 text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                    <div class="flex items-start gap-4 border-t border-[#3D5573] pt-7 sm:gap-6">
+                        <div class="flex-shrink-0 rounded-lg bg-[#223754] p-3 text-[#9BC5EA]">
                             <i data-lucide="activity" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">Age, Cognition & Health</h3>
-                            <p class="text-stone-600 leading-relaxed text-sm">
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Age, Cognition &amp; Health</h3>
+                            <p class="text-base leading-relaxed text-[#BED0E4]">
                                 Investigating how learning and decision-making vary across childhood, adolescence, adulthood, and later life, with attention to health and wellbeing.
                             </p>
                         </div>
                     </div>
 
                     <!-- Area 3 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start">
-                        <div class="flex-shrink-0 bg-beige rounded-lg p-4 border border-stone-200 text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                    <div class="flex items-start gap-4 border-t border-[#3D5573] pt-7 sm:gap-6">
+                        <div class="flex-shrink-0 rounded-lg bg-[#223754] p-3 text-[#9BC5EA]">
                             <i data-lucide="brain" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">Neuroimaging (fMRI/EEG)</h3>
-                            <p class="text-stone-600 leading-relaxed text-sm">
-                                Utilizing advanced functional magnetic resonance imaging (fMRI) and EEG techniques to map the brain networks responsible for complex cognitive and social tasks.
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Neuroimaging (fMRI/EEG/TMS/tDCS)</h3>
+                            <p class="text-base leading-relaxed text-[#BED0E4]">
+                                We use fMRI and EEG to measure brain activity during learning and decision-making, and TMS and tDCS to test how modulating brain activity affects performance on these tasks.
                             </p>
                         </div>
                     </div>
 
                     <!-- Area 4 -->
-                    <div class="flex flex-col md:flex-row gap-6 items-start">
-                        <div class="flex-shrink-0 bg-beige rounded-lg p-4 border border-stone-200 text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                    <div class="flex items-start gap-4 border-t border-[#3D5573] pt-7 sm:gap-6">
+                        <div class="flex-shrink-0 rounded-lg bg-[#223754] p-3 text-[#9BC5EA]">
                             <i data-lucide="cpu" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">Computational Modeling</h3>
-                            <p class="text-stone-600 leading-relaxed text-sm">
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Computational Modeling</h3>
+                            <p class="text-base leading-relaxed text-[#BED0E4]">
                                 Applying reinforcement learning and Bayesian models to formalize theories of human cognition, providing a quantitative bridge between observed behavior and brain activity.
                             </p>
                         </div>
@@ -387,30 +384,31 @@ Be careful:
         </section>
 
         <!--
-        PAGE: TEAM
+        PAGE: PEOPLE
         Purpose: People in the lab.
         Editable: PI name/title/bio, PhD student names, helper names, roles.
         To add a person: copy one complete person card inside the relevant group and edit the name/role.
         To remove a person: delete one complete person card.
         -->
-        <!-- PAGE: TEAM -->
-        <section id="team" class="tab-content py-12 md:py-16 bg-cream">
+        <!-- PAGE: PEOPLE -->
+        <section id="people" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
-                <h2 class="text-3xl font-bold text-stone-900 mb-12 font-sans border-l-4 border-stone-800 pl-4">Our Team</h2>
+                <h2 class="text-3xl font-bold text-stone-900 mb-12 font-sans border-l-4 border-[#688AB0] pl-4">People</h2>
 
                 <!-- Principal Investigator -->
                 <div class="mb-16">
                     <h3 class="text-xl font-semibold text-stone-500 uppercase tracking-wide mb-6">Principal Investigator</h3>
                     <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
-                        <div class="w-48 h-48 flex-shrink-0 bg-stone-100 rounded-full overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.04)] border-4 border-white flex items-center justify-center">
-                             <img src="./PI.jpg" alt="Dr. Shanshan Zhen" class="w-full h-full object-cover">
+                        <div class="w-48 h-48 flex-shrink-0 bg-stone-100 rounded-full overflow-hidden shadow-[0_8px_24px_rgba(15,23,42,0.04)] flex items-center justify-center">
+                             <img src="./rsz_cv_photo.jpg" alt="Dr. Shanshan Zhen" class="w-full h-full object-cover">
                         </div>
                         <div class="text-center md:text-left">
                             <h4 class="text-2xl font-bold text-stone-900">Dr. Shanshan Zhen</h4>
                             <p class="text-stone-900 font-medium text-lg mt-1">Assistant Professor</p>
                             <p class="mt-4 text-stone-600 max-w-2xl prose-academic text-sm">
-                                Dr. Zhen leads SHAN Lab at City University of Hong Kong. Her team's research examines social decisions, with a focus on connecting behavior, computation, and brain mechanisms.
+                                Dr. Zhen leads the SHAN Lab in the Department of Social and Behavioural Sciences at City University of Hong Kong.
                             </p>
+                            <a href="https://scholars.cityu.edu.hk/en/persons/shanzhen/" class="mt-3 inline-block text-sm font-medium text-[#ACD7FF] underline underline-offset-4">CityU profile page</a>
                         </div>
                     </div>
                 </div>
@@ -418,59 +416,49 @@ Be careful:
                 <hr class="border-stone-200 my-12">
 
                 <!-- Lab Members -->
-                <div class="space-y-12 max-w-3xl">
+                <div class="space-y-12">
                     <section>
                         <h3 class="text-xl font-semibold text-stone-500 uppercase tracking-wide mb-6">PhD Students</h3>
-                        <div class="space-y-4">
+                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             <!-- START PERSON CARD: copy this whole card to add another PhD student. -->
-                            <div class="bg-white/75 p-5 rounded-lg border border-stone-200 flex items-center gap-5">
-                                <div class="w-16 h-16 flex-shrink-0 bg-stone-100 rounded-full flex items-center justify-center text-stone-500">
-                                    <i data-lucide="user" class="w-7 h-7"></i>
-                                </div>
+                            <div class="flex flex-col items-center gap-5 rounded-xl border border-stone-200 bg-[#203451]/85 px-5 py-7 text-center">
+                                <img src="./Yangchu.jpg" alt="" width="144" height="144" loading="lazy" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36">
                                 <div>
-                                    <h4 class="font-bold text-stone-900">Yangchu Huang</h4>
-                                    <p class="text-sm text-stone-500">PhD Student</p>
+                                    <h4 class="text-lg font-semibold text-stone-900">Yangchu Huang</h4>
+                                    <p class="mt-1 text-sm text-stone-500">PhD Student</p>
                                 </div>
                             </div>
                             <!-- END PERSON CARD -->
 
-                            <div class="bg-white/75 p-5 rounded-lg border border-stone-200 flex items-center gap-5">
-                                <div class="w-16 h-16 flex-shrink-0 bg-stone-100 rounded-full flex items-center justify-center text-stone-500">
-                                    <i data-lucide="user" class="w-7 h-7"></i>
-                                </div>
+                            <div class="flex flex-col items-center gap-5 rounded-xl border border-stone-200 bg-[#203451]/85 px-5 py-7 text-center">
+                                <img src="./JIAOShuo.jpg" alt="" width="144" height="144" loading="lazy" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36">
                                 <div>
-                                    <h4 class="font-bold text-stone-900">Shuo Jiao</h4>
-                                    <p class="text-sm text-stone-500">PhD Student</p>
+                                    <h4 class="text-lg font-semibold text-stone-900">Shuo Jiao</h4>
+                                    <p class="mt-1 text-sm text-stone-500">PhD Student</p>
                                 </div>
                             </div>
 
-                            <div class="bg-white/75 p-5 rounded-lg border border-stone-200 flex items-center gap-5">
-                                <div class="w-16 h-16 flex-shrink-0 bg-stone-100 rounded-full flex items-center justify-center text-stone-500">
-                                    <i data-lucide="user" class="w-7 h-7"></i>
-                                </div>
+                            <div class="flex flex-col items-center gap-5 rounded-xl border border-stone-200 bg-[#203451]/85 px-5 py-7 text-center">
+                                <img src="./zheng-jiang-portrait.jpg" alt="" width="144" height="144" loading="lazy" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36">
                                 <div>
-                                    <h4 class="font-bold text-stone-900">Zheng Jiang</h4>
-                                    <p class="text-sm text-stone-500">PhD Student</p>
+                                    <h4 class="text-lg font-semibold text-stone-900">Zheng Jiang</h4>
+                                    <p class="mt-1 text-sm text-stone-500">PhD Student</p>
                                 </div>
                             </div>
 
-                            <div class="bg-white/75 p-5 rounded-lg border border-stone-200 flex items-center gap-5">
-                                <div class="w-16 h-16 flex-shrink-0 bg-stone-100 rounded-full flex items-center justify-center text-stone-500">
-                                    <i data-lucide="user" class="w-7 h-7"></i>
-                                </div>
+                            <div class="flex flex-col items-center gap-5 rounded-xl border border-stone-200 bg-[#203451]/85 px-5 py-7 text-center">
+                                <img src="./victoria.jpeg" alt="" width="144" height="144" loading="lazy" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36">
                                 <div>
-                                    <h4 class="font-bold text-stone-900">Victoria Lai</h4>
-                                    <p class="text-sm text-stone-500">PhD Student</p>
+                                    <h4 class="text-lg font-semibold text-stone-900">Victoria Lai</h4>
+                                    <p class="mt-1 text-sm text-stone-500">PhD Student</p>
                                 </div>
                             </div>
 
-                            <div class="bg-white/75 p-5 rounded-lg border border-stone-200 flex items-center gap-5">
-                                <div class="w-16 h-16 flex-shrink-0 bg-stone-100 rounded-full flex items-center justify-center text-stone-500">
-                                    <i data-lucide="user" class="w-7 h-7"></i>
-                                </div>
+                            <div class="flex flex-col items-center gap-5 rounded-xl border border-stone-200 bg-[#203451]/85 px-5 py-7 text-center">
+                                <img src="./YuyinWei.jpg" alt="" width="144" height="144" loading="lazy" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36">
                                 <div>
-                                    <h4 class="font-bold text-stone-900">Yuyin Wei</h4>
-                                    <p class="text-sm text-stone-500">PhD Student</p>
+                                    <h4 class="text-lg font-semibold text-stone-900">Yuyin Wei</h4>
+                                    <p class="mt-1 text-sm text-stone-500">PhD Student</p>
                                 </div>
                             </div>
                         </div>
@@ -478,11 +466,11 @@ Be careful:
 
 <section>
     <h3 class="text-xl font-semibold text-stone-500 uppercase tracking-wide mb-6">Research Assistants / Helpers</h3>
-    <div class="bg-white/75 p-6 rounded-lg border border-stone-200 space-y-3">
+    <div class="bg-[#203451]/85 p-6 rounded-lg border border-stone-200 space-y-3">
         
         <!-- 现任帮手 -->
         <p class="text-stone-900 text-base leading-relaxed">
-            <span class="font-bold text-stone-700">Current:</span> Chan Yu Kiu (Yuki, UG)
+            <span class="font-bold text-stone-700">Current:</span> Chan Yu Kiu (Yuki, UG), Meng Keru (Coco, UG)
         </p>
         
         <!-- 以前的帮手 -->
@@ -505,199 +493,207 @@ Be careful:
         To remove a publication: delete one full publication card only.
         -->
         <!-- PAGE: PUBLICATIONS -->
-        <section id="publications" class="tab-content py-12 md:py-16 bg-cream">
+        <section id="publications" aria-labelledby="publications-heading" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-10">
-               
-               <h2 class="text-3xl font-bold text-stone-900 mb-3 font-sans border-l-4 border-stone-800 pl-4">Selected Publications</h2>
-    <div class="mb-10 pl-4 text-left">
-    <a href="https://scholar.google.com/citations?user=EwwV9P0AAAAJ" target="_blank" rel="noopener noreferrer" class="text-stone-900 font-semibold hover:text-stone-600 transition text-sm">
-        View Full Publication List via Google Scholar &rarr;
-    </a>
-    </div>
-                
-                <div class="space-y-5">
-                    <!-- START PUBLICATION CARD: copy this whole card to add a new publication. -->
-                    <!-- Publication 1 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-300 hover:border-stone-600 transition">
-                        <div class="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-stone-100 text-stone-900 text-xs font-bold uppercase tracking-wide">
-                            <i data-lucide="sparkles" class="w-3 h-3"></i> Latest
-                        </div>
-                        <h3 class="text-lg font-bold text-stone-900">Deciding for others diminishes model-based decision-making but depends on individual prosociality</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Huang, Y., Du, X., & Zhen, S. (2026).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">npj Science of Learning, 11, Article 11.</div>
-                        <div class="mt-4 flex flex-wrap gap-3">
-                            <a href="https://www.nature.com/articles/s41539-025-00397-0" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1 bg-stone-900 hover:bg-stone-800 text-white rounded transition flex items-center gap-1">
-                                <i data-lucide="external-link" class="w-3 h-3"></i> Article
-                            </a>
-                        </div>
+                <h2 id="publications-heading" class="mb-3 border-l-4 border-[#688AB0] pl-4 text-3xl font-bold text-stone-900">Selected Publications</h2>
+                <a href="https://scholar.google.com/citations?user=EwwV9P0AAAAJ" target="_blank" rel="noopener noreferrer" class="mb-9 ml-4 inline-block text-sm font-semibold text-[#ACD7FF] underline underline-offset-4">View Full Publication List via Google Scholar &rarr;</a>
+                <!-- Add new publications to the matching year, or copy a year group for a new year. -->
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2026</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
                     </div>
-                    <!-- END PUBLICATION CARD -->
-
-                    <!-- Publication 2 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Beyond what was said: Neural computations underlying pragmatic reasoning in referential communication</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S.*, Martinez-Saito, M., & Yu, R. (2025).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">NeuroImage, 121022.</div>
-                    </div>
-
-                    <!-- Publication 2 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Moral characteristics underlying COVID-19 vaccination</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zher-Wen, Zhen, S., & Yu, R. (2024).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Journal of Personality, 92, 820-836.</div>
-                    </div>
-
-                    <!-- Publication 3 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">24-hour movement behaviors and executive functions in preschoolers: a compositional and isotemporal reallocation analysis</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Lau, P. W., Song, H., Song, D., Wang, J. J., Zhen, S., Shi, L., & Yu, R. (2024).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Child Development, 95(2), e110-e121.</div>
-                    </div>
-
-                    <!-- Publication 4 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Not all discounts are created equal: regional activity and brain networks in temporal and effort discounting</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Varma, M., Zhen, S.*, & Yu, R.* (2023).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">NeuroImage, 280, 120363.</div>
-                    </div>
-
-                    <!-- Publication 5 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Social motives in children: Greed and fear in a social bargaining game</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2022).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Journal of Behavioral Decision Making, e2305.</div>
-                    </div>
-
-                    <!-- Publication 6 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Acute stress promotes brain network integration and reduces state transition variability</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Wang, R., Zhen, S., Zhou, C., & Yu, R. (2022).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Proceedings of the National Academy of Sciences, 119(24), e2204144119.</div>
-                    </div>
-
-                    <!-- Publication 7 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Spontaneous dishonesty does not specifically engage the perigenual anterior cingulate cortex</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2022).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Proceedings of the National Academy of Sciences, 119(27), e2201445119.</div>
-                    </div>
-
-                    <!-- Publication 8 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">To learn or to gain: neural signatures of exploration in human decision-making</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., Yaple, Z. A., Eickhoff, S. B., & Yu, R. (2022).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Brain Structure and Function, 227(1), 63-76.</div>
-                    </div>
-
-                    <!-- Publication 9 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">The neural underpinnings of allocentric thinking in a novel signaling task</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., Chowdhury, A., & Yu, R. (2021).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">NeuroImage, 117808.</div>
-                    </div>
-
-                    <!-- Publication 10 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Neural correlates of recursive thinking during interpersonal strategic interactions</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2021).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Human Brain Mapping, 42(7), 2128-2146.</div>
-                    </div>
-
-                    <!-- Publication 11 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Age-dependent statistical learning trajectories reveal differences in information weighting</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Herff, S. A., Zhen, S., Yu, R., & Agres, K. R. (2020).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Psychology and Aging, 35(8), 1090.</div>
-                    </div>
-
-                    <!-- Publication 12 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Distinct neural patterns underlying ingroup and outgroup conformity</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Huang, Y., Zhen, S., & Yu, R. (2019).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Proceedings of the National Academy of Sciences, 116(11), 4758-4759.</div>
-                    </div>
-
-                    <!-- Publication 13 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Common and distinct neural correlates of self-serving and prosocial dishonesty</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Pornpattananangkul, N., Zhen, S., & Yu, R. (2018).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Human Brain Mapping, 39(7), 3086-3103.</div>
-                    </div>
-
-                    <!-- Publication 14 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">The human amygdala parametrically encodes the intensity of specific facial emotions and their categorical ambiguity</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Wang, S., Yu, R., Tyszka, M., Zhen, S., et al. (2017).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Nature Communications, 8, 14821.</div>
-                    </div>
-
-                    <!-- Publication 15 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Decision ambiguity is mediated by a late positive potential originating from cingulate cortex</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Sun, S., Zhen, S., Fu, Z., Wu, D., Shimojo, S., Adolphs, R., Yu, R., & Wang, S. (2017).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">NeuroImage, 157, 400-414.</div>
-                    </div>
-
-                    <!-- Publication 16 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">All framing effects are not created equal: Low convergent validity between two classic measurements of framing</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2016).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Scientific Reports, 6, 30071.</div>
-                    </div>
-
-                    <!-- Publication 17 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">The development of the asymmetrically dominated decoy effect in young children</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2016).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">Scientific Reports, 6, 22678.</div>
-                    </div>
-
-                    <!-- Publication 18 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 rounded-lg border border-stone-200 hover:border-stone-500 transition">
-                        <h3 class="text-lg font-bold text-stone-900">Tend to compare and tend to be fair: the relationship between social comparison sensitivity and justice sensitivity</h3>
-                        <div class="mt-2 text-stone-600 text-sm">
-                            Zhen, S., & Yu, R. (2016).
-                        </div>
-                        <div class="text-stone-900 italic mt-1 text-sm">PLoS One, 11(5).</div>
-                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Deciding for others diminishes model-based decision-making but depends on individual prosociality</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Huang, Y., Du, X., &amp; Zhen, S*. (2026).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">npj Science of Learning, 11, Article 11.</p>
+                            <a href="https://www.nature.com/articles/s41539-025-00397-0" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-sm text-[#ACD7FF] underline underline-offset-4">Article</a>
+                        </li>
+                    </ul>
                 </div>
-                
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2025</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Beyond what was said: Neural computations underlying pragmatic reasoning in referential communication</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S.*, Martinez-Saito, M., & Yu, R. (2025).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">NeuroImage, 121022.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2024</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Moral characteristics underlying COVID-19 vaccination</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zher-Wen, Zhen, S., & Yu, R. (2024).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Journal of Personality, 92, 820-836.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">24-hour movement behaviors and executive functions in preschoolers: a compositional and isotemporal reallocation analysis</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Lau, P. W., Song, H., Song, D., Wang, J. J., Zhen, S., Shi, L., & Yu, R. (2024).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Child Development, 95(2), e110-e121.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2023</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Not all discounts are created equal: regional activity and brain networks in temporal and effort discounting</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Varma, M., Zhen, S.*, & Yu, R.* (2023).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">NeuroImage, 280, 120363.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2022</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Social motives in children: Greed and fear in a social bargaining game</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2022).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Journal of Behavioral Decision Making, e2305.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Acute stress promotes brain network integration and reduces state transition variability</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Wang, R., Zhen, S., Zhou, C., & Yu, R. (2022).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Proceedings of the National Academy of Sciences, 119(24), e2204144119.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Spontaneous dishonesty does not specifically engage the perigenual anterior cingulate cortex</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2022).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Proceedings of the National Academy of Sciences, 119(27), e2201445119.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">To learn or to gain: neural signatures of exploration in human decision-making</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., Yaple, Z. A., Eickhoff, S. B., & Yu, R. (2022).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Brain Structure and Function, 227(1), 63-76.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2021</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">The neural underpinnings of allocentric thinking in a novel signaling task</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., Chowdhury, A., & Yu, R. (2021).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">NeuroImage, 117808.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Neural correlates of recursive thinking during interpersonal strategic interactions</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2021).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Human Brain Mapping, 42(7), 2128-2146.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2020</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Age-dependent statistical learning trajectories reveal differences in information weighting</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Herff, S. A., Zhen, S., Yu, R., & Agres, K. R. (2020).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Psychology and Aging, 35(8), 1090.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2019</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Distinct neural patterns underlying ingroup and outgroup conformity</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Huang, Y., Zhen, S., & Yu, R. (2019).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Proceedings of the National Academy of Sciences, 116(11), 4758-4759.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2018</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Common and distinct neural correlates of self-serving and prosocial dishonesty</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Pornpattananangkul, N., Zhen, S., & Yu, R. (2018).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Human Brain Mapping, 39(7), 3086-3103.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2017</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">The human amygdala parametrically encodes the intensity of specific facial emotions and their categorical ambiguity</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Wang, S., Yu, R., Tyszka, M., Zhen, S., et al. (2017).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Nature Communications, 8, 14821.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Decision ambiguity is mediated by a late positive potential originating from cingulate cortex</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Sun, S., Zhen, S., Fu, Z., Wu, D., Shimojo, S., Adolphs, R., Yu, R., & Wang, S. (2017).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">NeuroImage, 157, 400-414.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-base font-bold text-[#9BC5EA] sm:text-xl">2016</h3>
+                        <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
+                    </div>
+                    <ul class="space-y-5 pb-8">
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">All framing effects are not created equal: Low convergent validity between two classic measurements of framing</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2016).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Scientific Reports, 6, 30071.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">The development of the asymmetrically dominated decoy effect in young children</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2016).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">Scientific Reports, 6, 22678.</p>
+                        </li>
+                        <li>
+                            <h4 class="text-base font-semibold leading-relaxed text-stone-900 sm:text-lg">Tend to compare and tend to be fair: the relationship between social comparison sensitivity and justice sensitivity</h4>
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600">Zhen, S., & Yu, R. (2016).</p>
+                            <p class="text-sm italic leading-relaxed text-stone-800">PLoS One, 11(5).</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: OPPORTUNITIES -->
+        <section id="opportunities" class="tab-content py-12 md:py-16 bg-transparent">
+            <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
+                <h2 class="text-3xl font-bold text-stone-900 mb-6 font-sans border-l-4 border-[#688AB0] pl-4">Opportunities</h2>
+                <p class="max-w-2xl text-stone-600 leading-relaxed">
+                    Interested in joining SHAN Lab as a student or collaborating with us? Please
+                    <a href="mailto:shanzhen@cityu.edu.hk" class="font-medium text-[#ACD7FF] underline underline-offset-4">email Dr. Zhen</a>
+                    to ask about opportunities.
+                </p>
             </div>
         </section>
 
@@ -708,24 +704,24 @@ Be careful:
         To add a resource: copy one resource card and paste it inside the resource list.
         -->
         <!-- PAGE: RESOURCES -->
-        <section id="resources" class="tab-content py-12 md:py-16 bg-cream">
+        <section id="resources" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
                 <div class="text-center mb-16">
                     <h2 class="text-3xl font-bold text-stone-900 font-sans">Learning Resources</h2>
-                    <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">A curated collection of the most highly recommended tutorials, courses, and tools for learning fMRI data analysis and neuroimaging.</p>
+                    <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">Tutorials, courses, and practical tools for learning fMRI analysis and working with neuroimaging data.</p>
                 </div>
 
                 <div class="flex flex-col gap-6 max-w-3xl mx-auto">
                     <!-- START RESOURCE CARD: copy from here to END RESOURCE CARD to add a resource. -->
                     <!-- Resource 1 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
-                        <div class="w-14 h-14 flex-shrink-0 bg-white rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
+                    <div class="bg-[#203451]/85 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-14 h-14 flex-shrink-0 bg-[#2B4565] rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
                             <i data-lucide="book-open" class="w-7 h-7"></i>
                         </div>
                         <div class="flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-stone-900 mb-2">Andy's Brain Book</h3>
                             <p class="text-stone-600 text-sm mb-4 leading-relaxed">
-                                Created by Dr. Andrew Jahn, this is arguably the best step-by-step practical guide for beginners. It covers complete pipelines for fMRI processing using major software like SPM, FSL, AFNI, and FreeSurfer.
+                                Andrew Jahn offers step-by-step tutorials on fMRI analysis with tools such as SPM, FSL, AFNI, and FreeSurfer.
                             </p>
                             <a href="https://andysbrainbook.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
                                 Visit Tutorial <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -735,53 +731,106 @@ Be careful:
                     <!-- END RESOURCE CARD -->
 
                     <!-- Resource 2 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
-                        <div class="w-14 h-14 flex-shrink-0 bg-white rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
+                    <div class="bg-[#203451]/85 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-14 h-14 flex-shrink-0 bg-[#2B4565] rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
                             <i data-lucide="monitor-play" class="w-7 h-7"></i>
                         </div>
                         <div class="flex flex-col flex-grow">
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">Principles of fMRI (Coursera)</h3>
+                            <h3 class="text-xl font-bold text-stone-900 mb-2">Principles of fMRI 1 (Coursera)</h3>
                             <p class="text-stone-600 text-sm mb-4 leading-relaxed">
-                                Taught by experts Tor Wager and Martin Lindquist. This course provides a fantastic theoretical foundation covering MR physics, BOLD hemodynamics, experimental design, and general linear models (GLM).
+                                Martin Lindquist and Tor Wager introduce MR physics, the BOLD signal, experimental design, and statistical analysis.
                             </p>
-                            <a href="https://www.coursera.org/learn/functional-magnetic-resonance-imaging" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
+                            <a href="https://www.coursera.org/learn/functional-mri" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
                                 View Course <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Resource 3 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
-                        <div class="w-14 h-14 flex-shrink-0 bg-white rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
+                    <div class="bg-[#203451]/85 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-14 h-14 flex-shrink-0 bg-[#2B4565] rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
                             <i data-lucide="video" class="w-7 h-7"></i>
                         </div>
                         <div class="flex flex-col flex-grow">
-                            <h3 class="text-xl font-bold text-stone-900 mb-2">NIH MRI Summer Course</h3>
+                            <h3 class="text-xl font-bold text-stone-900 mb-2">NIH fMRI Summer Course</h3>
                             <p class="text-stone-600 text-sm mb-4 leading-relaxed">
-                                A comprehensive collection of lecture videos and slides from the National Institutes of Health. It dives deeply into advanced structural and functional imaging concepts.
+                                The NIH Functional MRI Facility archives lectures and slides on MRI acquisition, fMRI methods, and data analysis.
                             </p>
-                            <a href="https://www.youtube.com/playlist?list=PLB9AA0A3405AD32BD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
-                                Watch Lectures <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <a href="https://fmrif.nimh.nih.gov/SummerCourse/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
+                                Browse Lectures and Slides <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Resource 4 -->
-                    <div class="bg-white/75 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
-                        <div class="w-14 h-14 flex-shrink-0 bg-white rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
+                    <div class="bg-[#203451]/85 backdrop-blur-sm p-6 md:p-8 rounded-lg border border-stone-200 hover:border-stone-500 transition group flex flex-col md:flex-row gap-6 items-start">
+                        <div class="w-14 h-14 flex-shrink-0 bg-[#2B4565] rounded-lg flex items-center justify-center text-stone-900 shadow-[0_8px_24px_rgba(15,23,42,0.04)] group-hover:scale-110 transition-transform">
                             <i data-lucide="terminal" class="w-7 h-7"></i>
                         </div>
                         <div class="flex flex-col flex-grow">
                             <h3 class="text-xl font-bold text-stone-900 mb-2">Neurohackademy</h3>
                             <p class="text-stone-600 text-sm mb-4 leading-relaxed">
-                                An amazing summer school dedicated to reproducible neuroimaging. You'll find lectures and resources on Python for neuroimaging (Nilearn), data formatting (BIDS), and machine learning applications.
+                                The summer school focuses on reproducible neuroimaging. You'll find lectures and resources on Python for neuroimaging (Nilearn), data formatting (BIDS), and machine learning applications.
                             </p>
-                            <a href="https://neurohackademy.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
+                            <a href="https://neurohackademy.org/archive/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-stone-900 font-semibold text-sm hover:text-stone-500 transition gap-2 w-fit">
                                 Explore Resources <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
                 </div>
+
+                <div class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
+                    <h3 class="text-xl font-semibold text-stone-900">Core Neuroimaging Tools and Data</h3>
+                    <ul class="mt-5 space-y-4 text-sm leading-relaxed text-stone-600">
+                        <li><a href="https://bids.neuroimaging.io/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">BIDS</a> · A standard for organizing neuroimaging datasets and metadata.</li>
+                        <li><a href="https://fmriprep.org/en/stable/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">fMRIPrep</a> · A preprocessing pipeline for task-based and resting-state fMRI.</li>
+                        <li><a href="https://nilearn.github.io/stable/user_guide.html" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Nilearn</a> · Python tutorials for fMRI modeling, decoding, and visualization.</li>
+                        <li><a href="https://openneuro.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">OpenNeuro</a> · Public neuroimaging datasets for practice and reproducible analysis.</li>
+                    </ul>
+                </div>
+
+                <section aria-labelledby="research-conferences" class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
+                    <h3 id="research-conferences" class="text-xl font-semibold text-stone-900">Conferences</h3>
+                    <ul class="mt-5 space-y-4 text-sm leading-relaxed text-stone-600">
+                        <li><a href="https://humanbrainmapping.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Organization for Human Brain Mapping (OHBM) Annual Meeting</a> · Functional neuroimaging, brain mapping, and imaging methods.</li>
+                        <li><a href="https://www.cogneurosociety.org/meeting-information/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Cognitive Neuroscience Society (CNS) Annual Meeting</a> · Brain mechanisms of learning, memory, and cognition across the lifespan.</li>
+                        <li><a href="https://socialaffectiveneuro.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Social &amp; Affective Neuroscience Society (SANS) Annual Meeting</a> · Social cognition, emotion, and their neural mechanisms.</li>
+                        <li><a href="https://sjdm.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Society for Judgment and Decision Making (SJDM) Annual Meeting</a> · Behavioral research on judgment, preferences, and choice.</li>
+                        <li><a href="https://neuroeconomics.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Society for Neuroeconomics Annual Meeting</a> · Neural and computational approaches to valuation and decision-making.</li>
+                        <li><a href="https://www.ccneuro.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Conference on Cognitive Computational Neuroscience (CCN)</a> · Computational models that connect cognition, behavior, and brain activity.</li>
+                        <li><a href="https://www.geron.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Gerontological Society of America (GSA) Annual Scientific Meeting</a> · Interdisciplinary research on aging, cognition, health, and well-being.</li>
+                        <li><a href="https://convention.apa.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">American Psychological Association (APA) Annual Convention</a> · Broad psychology meeting for research on cognition, behavior, and health.</li>
+                        <li><a href="https://www.s4sn.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Annual Meeting of the Society for Social Neuroscience (S4SN)</a> · Neural and biological foundations of social cognition and behavior.</li>
+                        <li><a href="https://rldm.org/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Multidisciplinary Conference on Reinforcement Learning and Decision Making (RLDM)</a> · Reinforcement learning and decision-making across psychology, neuroscience, and machine learning.</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="recommendations-heading" class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
+                    <h3 id="recommendations-heading" class="text-xl font-semibold text-stone-900">Recommendations for Graduate School or Employment</h3>
+                    <blockquote cite="https://facultyweb.kennesaw.edu/rbrow211/help/recommendations.php" class="mt-5 space-y-4 text-sm leading-relaxed text-stone-600">
+                        <p>I can write a better reference if you send me a current copy of your resume and tell me a little bit about why you're particularly qualified for the job, educational program, or award you're applying for. I don't require those things for a recommendation, but it is probably worth your trouble to send them along. (You have to get this stuff together for your application anyway; you may as well get the maximum mileage out of it!)</p>
+                        <p>If you have items you'd like me to mention in the recommendation, tell me what they are; email is fine. (However, I don't promise to mention all of them; I have to have some personal knowledge of them to write about them.)</p>
+                        <p>If you're applying to a school, a copy of your application essay will help me write a better recommendation.</p>
+                        <p>If you're struggling with your statement of purpose, there is some good advice <a href="https://academia.stackexchange.com/questions/102169/reality-check-on-advice-for-statement-of-purpose" title="Advice for statement of purpose" class="font-semibold text-[#ACD7FF] underline underline-offset-4">here</a>.</p>
+                        <p>And also:</p>
+                        <ul class="list-disc space-y-2 pl-5">
+                            <li><strong class="text-stone-900">Tell me what the deadline is!</strong></li>
+                            <li>Include your student number.</li>
+                            <li>Remind me which of my classes you have taken, and when.</li>
+                            <li>How did you distinguish yourself in those classes?</li>
+                            <li>How would you describe yourself? What are your strengths? What are your weaknesses? I am going to have to answer those questions when I write your reference, so the more details the better, but these have to be things I've observed myself.</li>
+                            <li>What are some of your academic and nonacademic accomplishments that I may not remember?</li>
+                            <li>What makes me particularly qualified to write a letter for you? That is, why should the recipient of the letter value it over a letter from someone else?</li>
+                        </ul>
+                    </blockquote>
+                    <p class="mt-4 text-sm text-stone-500">Quoted from <a href="https://facultyweb.kennesaw.edu/rbrow211/help/recommendations.php" class="text-[#ACD7FF] underline underline-offset-4">Recommendations for Graduate School or Employment, Kennesaw State University</a>.</p>
+                </section>
+
+                <section aria-labelledby="phd-applications-heading" class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
+                    <h3 id="phd-applications-heading" class="text-xl font-semibold text-stone-900">Applying for a PhD in Psychology</h3>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">If you’re considering a PhD in psychology, please read Jamil Zaki’s guide before you start preparing your applications. It covers choosing programs and mentors, writing your application, and preparing for interviews.</p>
+                    <p class="mt-3 text-sm"><a href="https://jamilzaki.substack.com/p/so-youre-applying-for-a-phd-in-psychology" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Read “So you’re applying for a PhD in Psychology…”</a></p>
+                </section>
             </div>
         </section>
 
@@ -792,11 +841,11 @@ Be careful:
         Important: If you change the email, change both href="mailto:..." and the visible email text.
         -->
         <!-- PAGE: CONTACT -->
-        <section id="contact" class="tab-content py-12 md:py-16 bg-cream">
+        <section id="contact" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-10">
                 <h2 class="text-3xl font-bold text-stone-900 mb-8 font-sans text-center">Get in Touch</h2>
                 
-                <div class="bg-white/75 backdrop-blur-sm rounded-lg p-8 md:p-12 border border-stone-200 text-center">
+                <div class="bg-[#203451]/85 backdrop-blur-sm rounded-lg p-8 md:p-12 border border-stone-200 text-center">
                     <p class="text-lg text-stone-600 mb-8 max-w-2xl mx-auto">
                         We are always looking for motivated students and collaborators. If you are interested in our work, please don't hesitate to reach out.
                     </p>
@@ -838,12 +887,12 @@ Be careful:
     If a link is not needed, delete the whole <a ...>...</a> line.
     -->
     <!-- Global Footer -->
-    <footer class="bg-stone-900 text-stone-300 py-12 border-t border-stone-800 mt-auto">
+    <footer class="bg-[#223754] py-12 border-t border-[#354B69] mt-auto">
         <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 flex flex-col items-center">
             <div class="flex items-center gap-2 mb-4">
-                <img src="./logo.png" alt="SHAN Lab logo" class="h-8 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('footer-fallback-logo').style.display='block';">
+                <img src="./lab%20logo.jpg" alt="SHAN Lab logo" class="h-8 w-auto rounded-full bg-[#EEF5FF] p-0.5 object-contain" onerror="this.style.display='none'; document.getElementById('footer-fallback-logo').style.display='block';">
                 
-                <svg id="footer-fallback-logo" class="w-6 h-6 text-stone-500" style="display:none;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg id="footer-fallback-logo" class="w-6 h-6 text-[#ADC8E3]" style="display:none;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                      <circle cx="12" cy="12" r="2" fill="currentColor"/>
                      <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
@@ -852,16 +901,16 @@ Be careful:
                      <circle cx="9" cy="16" r="1.5" fill="currentColor"/>
                      <circle cx="15" cy="16" r="1.5" fill="currentColor"/>
                 </svg>
-                <span class="text-xl font-bold font-sans text-stone-50">SHAN Lab @ CityUHK</span>
+                <span class="text-xl font-bold font-sans text-[#EEF5FF]">SHAN Lab @ CityUHK</span>
             </div>
             
             <div class="flex justify-center gap-8 mb-6">
-                 <a href="https://scholars.cityu.edu.hk/en/persons/shanzhen/" target="_blank" rel="noopener noreferrer" class="text-stone-500 hover:text-white transition"><span class="sr-only">CityUHK profile</span><i data-lucide="building-2" class="w-5 h-5"></i></a>
-                 <a href="https://scholar.google.com/citations?user=EwwV9P0AAAAJ" target="_blank" rel="noopener noreferrer" class="text-stone-500 hover:text-white transition"><span class="sr-only">Google Scholar</span><i data-lucide="graduation-cap" class="w-5 h-5"></i></a>
-                 <a href="https://github.com/ShanPsyLab/ShanPsyLab.github.io" target="_blank" rel="noopener noreferrer" class="text-stone-500 hover:text-white transition"><span class="sr-only">GitHub repository</span><i data-lucide="github" class="w-5 h-5"></i></a>
+                 <a href="https://scholars.cityu.edu.hk/en/persons/shanzhen/" target="_blank" rel="noopener noreferrer" class="text-[#ADC8E3] hover:text-[#ACD7FF] transition"><span class="sr-only">CityUHK profile</span><i data-lucide="building-2" class="w-5 h-5"></i></a>
+                 <a href="https://scholar.google.com/citations?user=EwwV9P0AAAAJ" target="_blank" rel="noopener noreferrer" class="text-[#ADC8E3] hover:text-[#ACD7FF] transition"><span class="sr-only">Google Scholar</span><i data-lucide="graduation-cap" class="w-5 h-5"></i></a>
+                 <a href="https://github.com/ShanPsyLab/ShanPsyLab.github.io" target="_blank" rel="noopener noreferrer" class="text-[#ADC8E3] hover:text-[#ACD7FF] transition"><span class="sr-only">GitHub repository</span><i data-lucide="github" class="w-5 h-5"></i></a>
             </div>
             
-            <p class="text-stone-500 text-sm">&copy; 2026 SHAN Lab @ CityUHK. All rights reserved.</p>
+            <p class="text-[#ADC8E3] text-sm">&copy; 2026 SHAN Lab @ CityUHK. All rights reserved.</p>
         </div>
     </footer>
 
@@ -873,6 +922,7 @@ Be careful:
     <script>
         // Tab Switching Logic
         function switchTab(tabId, updateHistory = true) {
+            if (tabId === 'team') tabId = 'people';
             // 1. Hide all tab contents
             const contents = document.querySelectorAll('.tab-content');
             contents.forEach(content => {
