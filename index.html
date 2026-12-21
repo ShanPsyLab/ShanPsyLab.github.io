@@ -266,9 +266,6 @@ Be careful:
                         <p class="mt-5 max-w-[33rem] text-base leading-relaxed text-[#D6E3F2] sm:text-lg">
                             We study the cognitive and neural mechanisms that support learning and decision-making, with a particular interest in social contexts. We also ask how these processes change across the lifespan and how they relate to health and well-being.
                         </p>
-                        <button onclick="switchTab('research')" class="mt-6 inline-flex items-center rounded-lg border border-[#819EBB] bg-[#314C6A] px-5 py-2.5 text-sm font-semibold text-[#F3F7FF] transition hover:bg-[#405E80]">
-                            Our Research
-                        </button>
                     </div>
                     <div class="home-hero-logo mx-auto w-full max-w-[14rem] overflow-hidden rounded-full p-[7%] md:max-w-[20rem]">
                         <img src="./lab%20logo.jpg" alt="SHAN Lab logo" class="mx-auto block w-full mix-blend-multiply">
@@ -286,6 +283,25 @@ Be careful:
                             <span aria-hidden="true" class="mt-2 w-0.5 flex-1 bg-[#526D8B]"></span>
                         </div>
                         <ol class="space-y-6">
+                            <!-- START NEWS ITEM -->
+                            <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                                <time datetime="2026-12" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Dec</time>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-[#EEF5FF]">Paper Accepted by <em>PLOS Biology</em></h4>
+                                    <p class="mt-1 text-sm leading-relaxed text-[#BED0E4]">Our latest paper on aging and planning has been accepted for publication in <em>PLOS Biology</em>.</p>
+                                    <p class="mt-2 text-sm leading-relaxed text-[#EEF5FF]">&ldquo;Aging is associated with a reduction in model-based planning capacity that reflects selective constraints on implementing complex transitions&rdquo;</p>
+                                </div>
+                            </li>
+                            <!-- END NEWS ITEM -->
+                            <!-- START NEWS ITEM -->
+                            <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
+                                <time datetime="2026-10" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Oct</time>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-[#EEF5FF]">Invited Talk at LLMSS 2026</h4>
+                                    <p class="mt-1 text-sm leading-relaxed text-[#BED0E4]">Victoria gave a talk about our research on AI face processing at the Inaugural Annual Conference on AI, Large Language Models, and the Social Sciences at City University of Hong Kong.</p>
+                                </div>
+                            </li>
+                            <!-- END NEWS ITEM -->
                             <!-- START NEWS ITEM -->
                             <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-4">
                                 <time datetime="2026-06" class="pt-1 text-sm font-semibold text-[#ADC8E3]">Jun</time>
@@ -324,7 +340,10 @@ Be careful:
             <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
                 <h2 id="research-heading" class="border-l-4 border-[#9BC5EA] pl-4 text-3xl font-bold text-[#EEF5FF]">Research</h2>
                 <p class="mt-6 max-w-3xl text-lg leading-relaxed text-[#BED0E4]">
-                    We study how people learn and make decisions, especially in social contexts, and how these processes change with age and relate to health and well-being.
+                    How do we learn from experience? How do we adapt our choices in a changing world? How do others influence our decisions? How do these processes change across the lifespan?
+                </p>
+                <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#BED0E4]">
+                    At SHAN Lab, we combine behavioral experiments, computational modeling, and neuroscience techniques to understand how people learn, make decisions, and interact with others.
                 </p>
 
                 <div class="mt-10 max-w-3xl space-y-7">
@@ -334,9 +353,9 @@ Be careful:
                             <i data-lucide="users" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Social Decisions</h3>
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Learning &amp; Decision-Making</h3>
                             <p class="text-base leading-relaxed text-[#BED0E4]">
-                                We explore how individuals make choices in social contexts, how they learn from others, and the underlying neurocomputational mechanisms that guide pro-social behaviors and trust.
+                                We investigate how individuals learn from their own experiences and from others, adapt their decisions to changing environments, and navigate complex social interactions. We are particularly interested in the neurocomputational mechanisms underlying adaptive learning, strategic decision-making, and prosocial behavior.
                             </p>
                         </div>
                     </div>
@@ -349,7 +368,10 @@ Be careful:
                         <div>
                             <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Age, Cognition &amp; Health</h3>
                             <p class="text-base leading-relaxed text-[#BED0E4]">
-                                Investigating how learning and decision-making vary across childhood, adolescence, adulthood, and later life, with attention to health and wellbeing.
+                                We examine how learning and decision-making develop and change across the lifespan, from childhood and adolescence to adulthood and later life. We seek to understand how individual differences in cognition and brain function relate to physical health, mental health, and wellbeing.
+                            </p>
+                            <p class="mt-4 text-base leading-relaxed text-[#BED0E4]">
+                                We welcome collaborations with NGOs, healthcare providers, and community partners to address real-world challenges and develop evidence-based approaches to improving cognitive health and wellbeing across different age groups.
                             </p>
                         </div>
                     </div>
@@ -360,9 +382,12 @@ Be careful:
                             <i data-lucide="brain" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Neuroimaging (fMRI/EEG/TMS/tDCS)</h3>
+                            <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Neuroimaging &amp; Brain Stimulation</h3>
                             <p class="text-base leading-relaxed text-[#BED0E4]">
-                                We use fMRI and EEG to measure brain activity during learning and decision-making, and TMS and tDCS to test how modulating brain activity affects performance on these tasks.
+                                We use functional magnetic resonance imaging (fMRI) and electroencephalography (EEG) to investigate the neural mechanisms underlying learning and decision-making. We also employ transcranial magnetic stimulation (TMS) and transcranial direct current stimulation (tDCS) to examine the causal contributions of specific brain regions to cognition and behavior.
+                            </p>
+                            <p class="mt-4 text-base leading-relaxed text-[#BED0E4]">
+                                We welcome collaborations with researchers working with animal models and intracranial electroencephalography (iEEG) to advance our understanding of these mechanisms across species and levels of analysis.
                             </p>
                         </div>
                     </div>
@@ -375,7 +400,7 @@ Be careful:
                         <div>
                             <h3 class="mb-2 text-xl font-semibold text-[#EEF5FF]">Computational Modeling</h3>
                             <p class="text-base leading-relaxed text-[#BED0E4]">
-                                Applying reinforcement learning and Bayesian models to formalize theories of human cognition, providing a quantitative bridge between observed behavior and brain activity.
+                                We develop and apply computational models, including reinforcement learning and Bayesian models, to understand how individuals acquire information, update beliefs, and make decisions under uncertainty. By linking computational processes to behavioral and neural data, we aim to identify the mechanisms underlying human cognition.
                             </p>
                         </div>
                     </div>
@@ -406,7 +431,7 @@ Be careful:
                             <h4 class="text-2xl font-bold text-stone-900">Dr. Shanshan Zhen</h4>
                             <p class="text-stone-900 font-medium text-lg mt-1">Assistant Professor</p>
                             <p class="mt-4 text-stone-600 max-w-2xl prose-academic text-sm">
-                                Dr. Zhen leads the SHAN Lab in the Department of Social and Behavioural Sciences at City University of Hong Kong.
+                                Dr. Zhen leads the SHAN Lab in the Department of Social and Behavioural Sciences at City University of Hong Kong. She earned her PhD at the National University of Singapore, where she continued as a postdoctoral fellow. She then served as a research assistant professor at Hong Kong Baptist University before founding the SHAN Lab at CityUHK.
                             </p>
                             <a href="https://scholars.cityu.edu.hk/en/persons/shanzhen/" class="mt-3 inline-block text-sm font-medium text-[#ACD7FF] underline underline-offset-4">CityU profile page</a>
                         </div>
@@ -470,12 +495,12 @@ Be careful:
         
         <!-- 现任帮手 -->
         <p class="text-stone-900 text-base leading-relaxed">
-            <span class="font-bold text-stone-700">Current:</span> Chan Yu Kiu (Yuki, UG), Meng Keru (Coco, UG)
+            <span class="font-bold text-stone-700">Current:</span> Chan Yu Kiu (Yuki, Undergraduate Helper), Meng Keru (Coco, Undergraduate Helper)
         </p>
         
         <!-- 以前的帮手 -->
         <p class="text-stone-900 text-base leading-relaxed">
-            <span class="font-bold text-stone-700">Former:</span> LIANG Yeuk Tung (Lily, UG), Man Ying CHIU (Roni, RA)
+            <span class="font-bold text-stone-700">Former:</span> LIANG Yeuk Tung (Lily, Undergraduate Helper), Man Ying CHIU (Roni, Research Assistant)
         </p>
 
     </div>
@@ -689,11 +714,32 @@ Be careful:
         <section id="opportunities" class="tab-content py-12 md:py-16 bg-transparent">
             <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
                 <h2 class="text-3xl font-bold text-stone-900 mb-6 font-sans border-l-4 border-[#688AB0] pl-4">Opportunities</h2>
-                <p class="max-w-2xl text-stone-600 leading-relaxed">
-                    Interested in joining SHAN Lab as a student or collaborating with us? Please
-                    <a href="mailto:shanzhen@cityu.edu.hk" class="font-medium text-[#ACD7FF] underline underline-offset-4">email Dr. Zhen</a>
-                    to ask about opportunities.
-                </p>
+                <section aria-labelledby="student-helper-heading" class="max-w-2xl">
+                    <h3 id="student-helper-heading" class="text-xl font-semibold text-stone-900">Join SHAN Lab as a Student Helper</h3>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">We especially welcome students who are eager to stay involved in the lab over the long term, learn new research skills, and contribute to a variety of projects.</p>
+                    <p class="mt-3 text-sm leading-relaxed text-stone-600">To apply, please <a href="mailto:shanzhen@cityu.edu.hk" class="font-semibold text-[#ACD7FF] underline underline-offset-4">email Dr. Zhen</a> your latest CV, academic transcript, and a short note about why you’d like to join the lab and what you hope to learn. Please also let us know whether you can commit to varying data collection schedules during term time.</p>
+                </section>
+
+                <section aria-labelledby="participation-heading" class="mt-10 max-w-2xl border-t border-stone-200 pt-8">
+                    <h3 id="participation-heading" class="text-xl font-semibold text-stone-900">Participate in a Brain Study</h3>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">Interested in taking part in one of our brain studies? Please share your contact details through the form below so our team can get in touch.</p>
+                    <p class="mt-3 text-sm"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfV2miEZ2YGar7mblHg06gYStqxcFmPhorfvgKSx2nYpGHhEA/viewform" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Register your interest in a brain study</a></p>
+                </section>
+
+                <section aria-labelledby="cityu-phd-heading" class="mt-10 max-w-2xl border-t border-stone-200 pt-8">
+                    <h3 id="cityu-phd-heading" class="text-xl font-semibold text-stone-900">Applying for a PhD at CityUHK</h3>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">We particularly welcome applicants with a strong research background in cognitive or computational neuroscience.</p>
+                    <p class="mt-3 text-sm leading-relaxed text-stone-600">Admission to CityUHK is competitive. If you’re interested in joining SHAN Lab as a PhD student, please <a href="mailto:shanzhen@cityu.edu.hk" class="font-semibold text-[#ACD7FF] underline underline-offset-4">email Dr. Zhen</a> a detailed CV that includes the following information.</p>
+                    <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-stone-600">
+                        <li>Your degrees, institutions, fields of study, and GPA, including the grading scale</li>
+                        <li>Your TOEFL or IELTS scores, or when you plan to take the test</li>
+                        <li>Your research experience, including your role in each project and the methods you used</li>
+                        <li>Any publications, with full citations and a brief description of your contributions</li>
+                    </ul>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">CityUHK accepts applications year-round, but most are considered during the main admissions round. To apply formally, please follow <a href="https://www.cityu.edu.hk/pg/research-degree-programmes/steps-and-procedures" class="font-semibold text-[#ACD7FF] underline underline-offset-4">CityUHK’s application instructions</a>.</p>
+                    <p class="mt-4 text-sm leading-relaxed text-stone-600">You can read Prof. Jamil Zaki’s guide before you start preparing your applications. It covers choosing programs and mentors, writing your application, and preparing for interviews.</p>
+                    <p class="mt-3 text-sm"><a href="https://jamilzaki.substack.com/p/so-youre-applying-for-a-phd-in-psychology" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Read “So you’re applying for a PhD in Psychology…”</a></p>
+                </section>
             </div>
         </section>
 
@@ -807,6 +853,7 @@ Be careful:
 
                 <section aria-labelledby="recommendations-heading" class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
                     <h3 id="recommendations-heading" class="text-xl font-semibold text-stone-900">Recommendations for Graduate School or Employment</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-stone-500">The following advice on recommendation letters is quoted from <a href="https://facultyweb.kennesaw.edu/rbrow211/help/recommendations.php" class="text-[#ACD7FF] underline underline-offset-4">Recommendations for Graduate School or Employment, Kennesaw State University</a>.</p>
                     <blockquote cite="https://facultyweb.kennesaw.edu/rbrow211/help/recommendations.php" class="mt-5 space-y-4 text-sm leading-relaxed text-stone-600">
                         <p>I can write a better reference if you send me a current copy of your resume and tell me a little bit about why you're particularly qualified for the job, educational program, or award you're applying for. I don't require those things for a recommendation, but it is probably worth your trouble to send them along. (You have to get this stuff together for your application anyway; you may as well get the maximum mileage out of it!)</p>
                         <p>If you have items you'd like me to mention in the recommendation, tell me what they are; email is fine. (However, I don't promise to mention all of them; I have to have some personal knowledge of them to write about them.)</p>
@@ -823,14 +870,8 @@ Be careful:
                             <li>What makes me particularly qualified to write a letter for you? That is, why should the recipient of the letter value it over a letter from someone else?</li>
                         </ul>
                     </blockquote>
-                    <p class="mt-4 text-sm text-stone-500">Quoted from <a href="https://facultyweb.kennesaw.edu/rbrow211/help/recommendations.php" class="text-[#ACD7FF] underline underline-offset-4">Recommendations for Graduate School or Employment, Kennesaw State University</a>.</p>
                 </section>
 
-                <section aria-labelledby="phd-applications-heading" class="mx-auto mt-12 max-w-3xl border-t border-stone-200 pt-8">
-                    <h3 id="phd-applications-heading" class="text-xl font-semibold text-stone-900">Applying for a PhD in Psychology</h3>
-                    <p class="mt-4 text-sm leading-relaxed text-stone-600">If you’re considering a PhD in psychology, please read Jamil Zaki’s guide before you start preparing your applications. It covers choosing programs and mentors, writing your application, and preparing for interviews.</p>
-                    <p class="mt-3 text-sm"><a href="https://jamilzaki.substack.com/p/so-youre-applying-for-a-phd-in-psychology" class="font-semibold text-[#ACD7FF] underline underline-offset-4">Read “So you’re applying for a PhD in Psychology…”</a></p>
-                </section>
             </div>
         </section>
 
@@ -923,6 +964,7 @@ Be careful:
         // Tab Switching Logic
         function switchTab(tabId, updateHistory = true) {
             if (tabId === 'team') tabId = 'people';
+            if (!document.getElementById(tabId)?.classList.contains('tab-content')) tabId = 'home';
             // 1. Hide all tab contents
             const contents = document.querySelectorAll('.tab-content');
             contents.forEach(content => {
